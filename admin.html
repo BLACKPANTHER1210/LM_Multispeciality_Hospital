@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Admin Panel</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    ADMIN
+  </header>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <!-- Brand name or logo -->
+    <a class="navbar-brand text-white" href="#">Welcome back K S</a>
+
+    <!-- Toggler Button for small screens -->
+    <button class="navbar-toggler text-white border-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu Items -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#">Manage Medicine</a></li>
+        <li class="nav-item"><a class="nav-link" href="manage_staff.html">Manage Staffs</a></li>
+        <li class="nav-item"><a class="nav-link" href="inventory.html">Inventory</a></li>
+        <li class="nav-item"><a class="nav-link" href="report.html">Report</a></li>
+        <li class="nav-item"><a class="nav-link" href="complaints.html">Complaints</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <!-- Cards -->
+  <div class="container my-4">
+    <div class="row g-4">
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="card p-3 text-center">
+          <h4>Total Patients</h4>
+          <p>1,254</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="card p-3 text-center">
+          <h4>Appointments Today</h4>
+          <p>87</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="card p-3 text-center">
+          <h4>Active Doctors</h4>
+          <p>42</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="card p-3 text-center">
+          <h4>Departments</h4>
+          <p>12</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="card p-3 text-center">
+          <h4>Available Beds</h4>
+          <p>38</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="card p-3 text-center">
+          <h4>Emergency Cases</h4>
+          <p>9</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="card p-3 text-center">
+          <h4>Lab Tests</h4>
+          <p>132</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="card p-3 text-center">
+          <h4>Staff Members</h4>
+          <p>87</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Sections -->
+  <div class="admin-section">
+  <h3>System Notifications</h3>
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead>
+        <tr><th>Date</th><th>Notification</th><th>Priority</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2025-08-07</td><td>New doctor profile awaiting approval</td><td>High</td></tr>
+        <tr><td>2025-08-06</td><td>Inventory report ready for review</td><td>Medium</td></tr>
+        <tr><td>2025-08-05</td><td>Monthly maintenance scheduled</td><td>Low</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+    <div class="admin-section">
+      <h3>Inventory Alerts</h3>
+      <ul>
+        <li> Gloves stock low</li>
+        <li>Paracetamol batch expiring soon</li>
+      </ul>
+    </div>
+
+    <div class="admin-section">
+      <h3>Staff Overview</h3>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr><th>Name</th><th>Role</th><th>Department</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Arun N.</td><td>Nurse</td><td>Emergency</td><td>On Duty</td></tr>
+            <tr><td>Priya M.</td><td>Technician</td><td>Radiology</td><td>Off Duty</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+<footer class="footer">
+    <div class="container">
+      <p class="mb-0">&copy; 2025 LM Multispecialty Hospital</p>
+      <p class="mb-0">123 Main Road, Your City | Phone: +91-9876543210 | Email: info@lmhospital.com</p>
+    </div>
+  </footer>
+</html>

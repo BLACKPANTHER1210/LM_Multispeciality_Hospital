@@ -1,0 +1,125 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #e8f5f9, #fce4ec);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #00796b;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .main-content {
+      flex-grow: 1;
+      padding: 40px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      color:#005a4c;;
+    }
+
+    /* Responsive table wrapper */
+    .table-container {
+      overflow-x: auto;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px; /* Keeps structure for scrolling */
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+      font-size: 1rem;
+    }
+
+    th {
+      background-color: #00796b;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #00796b;
+      font-weight: bold;
+      background: white;
+      padding: 8px 15px;
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      background-color: #00796b;
+      color: white;
+    }
+
+    /* Small screen adjustments */
+    @media (max-width: 768px) {
+      header {
+        font-size: 1.2rem;
+        padding: 15px;
+      }
+      .main-content {
+        padding: 20px;
+      }
+      h2 {
+        font-size: 1.4rem;
+      }
+      th, td {
+        padding: 10px;
+        font-size: 0.9rem;
+      }
+      select {
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-content {
+        padding: 15px;
+      }
+      h2 {
+        font-size: 1.2rem;
+      }
+      th, td {
+        font-size: 0.85rem;
+        padding: 8px;
+      }
+      .back-link {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+      }
+    }

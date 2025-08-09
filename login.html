@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>LM Multispecialty Hospital - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+  <!-- Background video -->
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="vedios/bg_v3.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Hospital Name & Logo -->
+  <div class="hospital-header">
+    <img src="images/logo.png" alt="Hospital Logo">
+    <h1>LM Multispecialty Hospital</h1>
+  </div>
+
+  <!-- Role Boxes -->
+  <div class="login-container">
+    <div class="role-box">
+      <div class="role-title">Admin</div>
+      <p>"Efficiency That Supports Excellence."</p>
+      <button class="role-btn" data-bs-toggle="modal" data-bs-target="#loginModal" data-role="Admin"
+        data-page="admin.html">Login</button>
+    </div>
+    <div class="role-box">
+      <div class="role-title">Doctor</div>
+      <p>"Healing with Knowledge, Treating with Heart."</p>
+      <button class="role-btn" data-bs-toggle="modal" data-bs-target="#loginModal" data-role="Doctor"
+        data-page="#">Login</button>
+    </div>
+    <div class="role-box">
+      <div class="role-title">Pharmacist</div>
+      <p>"The Science Behind Safe Healing."</p>
+      <button class="role-btn" data-bs-toggle="modal" data-bs-target="#loginModal" data-role="Pharmacist"
+        data-page="#">Login</button>
+    </div>
+    <div class="role-box">
+      <div class="role-title">Lab Technician</div>
+      <p>"Testing with Precision, Caring with Purpose."</p>
+      <button class="role-btn" data-bs-toggle="modal" data-bs-target="#loginModal" data-role="Lab Technician"
+        data-page="#">Login</button>
+    </div>
+    <div class="role-box">
+      <div class="role-title">Receptionist</div>
+      <p>"Where a Warm Welcome Meets Compassionate Service."</p>
+      <button class="role-btn" data-bs-toggle="modal" data-bs-target="#loginModal" data-role="Receptionist"
+        data-page="#">Login</button>
+    </div>
+  </div>
+
+  <!-- Back to Home Link -->
+  <div class="back-link-wrapper">
+    <a href="index.html" class="back-link">Back to Home</a>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Login</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm">
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input type="text" class="form-control" placeholder="Enter username" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    let targetPage = "";
+
+    const loginModal = document.getElementById('loginModal');
+    loginModal.addEventListener('show.bs.modal', event => {
+      const button = event.relatedTarget;
+      const role = button.getAttribute('data-role');
+      targetPage = button.getAttribute('data-page');
+      const modalTitle = loginModal.querySelector('.modal-title');
+      modalTitle.textContent = `${role} Login`;
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      window.location.href = targetPage;
+    });
+  </script>
+
+
+</body>
+
+</html>

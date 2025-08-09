@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Hospital Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #f3f4f6, #e0f7fa);
+      min-height: 100vh;
+      padding: 20px;
+      color: #333;
+    }
+
+    header {
+      background-color: #00695c;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .report-container {
+      background: white;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      max-width: 900px;
+    }
+
+    .report-title {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #ccc;
+      padding-bottom: 10px;
+      word-wrap: break-word;
+    }
+
+    .report-section {
+      margin-bottom: 30px;
+    }
+
+    .report-section h3 {
+      color: #00796b;
+      margin-bottom: 10px;
+    }
+
+    .report-section ul {
+      padding-left: 20px;
+    }
+
+    .download-btn {
+      background-color: #00796b;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+      display: inline-block;
+    }
+
+    .download-btn:hover {
+      background-color: #004d40;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 15px;
+      text-align: center;
+      color: #00695c;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      header {
+        font-size: 1.5rem;
+        padding: 15px;
+      }
+      .report-container {
+        padding: 20px;
+      }
+      .download-btn {
+        width: 100%;
+        padding: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .report-title {
+        font-size: 1.2rem;
+      }
+      .report-section h3 {
+        font-size: 1rem;
+      }
+      .back-link {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>📋 Daily Hospital Report</header>
+
+  <div class="report-container" id="report">
+    <div class="report-title">Report - August 5, 2025</div>
+
+    <div class="report-section">
+      <h3>🏥 Patient Admissions</h3>
+      <ul>
+        <li>Total Admissions: 120</li>
+        <li>Discharges: 85</li>
+        <li>Critical Cases: 5</li>
+      </ul>
+    </div>
+
+    <div class="report-section">
+      <h3>💊 Pharmacy</h3>
+      <ul>
+        <li>Medicines Issued: 340</li>
+        <li>Low Stock Items: Paracetamol, Insulin</li>
+      </ul>
+    </div>
+
+    <div class="report-section">
+      <h3>🧪 Lab Tests</h3>
+      <ul>
+        <li>Total Tests Conducted: 78</li>
+        <li>Positive Results: 12</li>
+      </ul>
+    </div>
+
+    <div class="report-section">
+      <h3>👨‍⚕️ Staff Attendance</h3>
+      <ul>
+        <li>Doctors Present: 45</li>
+        <li>Nurses Present: 68</li>
+        <li>Absent Staff: 3</li>
+      </ul>
+    </div>
+
+    <div class="report-section">
+      <h3>🔧 Maintenance Issues</h3>
+      <ul>
+        <li>Pending Requests: 4</li>
+        <li>Resolved Today: 6</li>
+      </ul>
+    </div>
+
+    <button class="download-btn" onclick="downloadPDF()">⬇️ Download Report as PDF</button>
+    <a href="javascript:history.back()" class="back-link">Back</a>
+  </div>
+
+  <script>
+    function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('p', 'pt', 'a4');
+      const report = document.getElementById('report');
+      doc.html(report, {
+        callback: function (doc) {
+          doc.save('daily_report.pdf');
+        },
+        x: 20,
+        y: 20,
+        html2canvas: { scale: 0.8 }
+      });
+    }
+  </script>
+</body>
+</html>

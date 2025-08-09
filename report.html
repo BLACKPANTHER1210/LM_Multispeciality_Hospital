@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Hospital Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="css/report.css">
+    
+</head>
+<body>
+  <header>
+    <strong> Daily Hospital Report</strong>
+  </header>
+
+  <div class="report-container" id="report">
+    <div class="report-title">Report - August 5, 2025</div>
+
+    <div class="report-section">
+      <h3>Patient Admissions</h3>
+      <ul>
+        <li>Total Admissions: 120</li>
+        <li>Discharges: 85</li>
+        <li>Critical Cases: 5</li>
+      </ul>
+    </div>
+
+    <div class="report-section">
+      <h3>Pharmacy</h3>
+      <ul>
+        <li>Medicines Issued: 340</li>
+        <li>Low Stock Items: Paracetamol, Insulin</li>
+      </ul>
+    </div>
+
+    <div class="report-section">
+      <h3>Lab Tests</h3>
+      <ul>
+        <li>Total Tests Conducted: 78</li>
+        <li>Positive Results: 12</li>
+      </ul>
+    </div>
+
+    <div class="report-section">
+      <h3>Staff Attendance</h3>
+      <ul>
+        <li>Doctors Present: 45</li>
+        <li>Nurses Present: 68</li>
+        <li>Absent Staff: 3</li>
+      </ul>
+    </div>
+
+    <div class="report-section">
+      <h3> Maintenance Issues</h3>
+      <ul>
+        <li>Pending Requests: 4</li>
+        <li>Resolved Today: 6</li>
+      </ul>
+    </div>
+
+    <button class="download-btn" onclick="downloadPDF()">⬇️ Download Report as PDF</button>
+    <a href="admin.html" class="back-link">Back</a>
+  </div>
+
+  <script>
+    function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('p', 'pt', 'a4');
+      const report = document.getElementById('report');
+      doc.html(report, {
+        callback: function (doc) {
+          doc.save('daily_report.pdf');
+        },
+        x: 20,
+        y: 20,
+        html2canvas: { scale: 0.8 }
+      });
+    }
+  </script>
+</body>
+</html>
